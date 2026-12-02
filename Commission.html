@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Commission — Jason Yagolum</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+#bg-video {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; z-index: -1;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+}
+
+/* ── HEADER ── */
+header {
+  background-color: rgba(30,30,30,0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 24px 24px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  opacity: 0; transform: translateY(-16px);
+  animation: header-drop 0.7s ease forwards;
+}
+@keyframes header-drop { to { opacity:1; transform:translateY(0); } }
+
+.header-logo img { height: 52px; width: auto; }
+.header-nav { display: flex; gap: 8px; align-items: center; }
+
+.nav-btn {
+  display: inline-block; padding: 8px 18px;
+  border-radius: 50px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07); color: #ddd;
+  text-decoration: none; font-size: 12px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.nav-btn:hover {
+  background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5);
+  color: #fff; transform: translateY(-2px);
+}
+.nav-btn.active {
+  background: rgba(201,164,92,0.18); border-color: rgba(201,164,92,0.7); color: #c9a45c;
+}
+.header-menu img { height: 36px; cursor: pointer; }
+
+/* ── PAGE TITLE ── */
+.page-title {
+  text-align: center;
+  padding: 52px 20px 40px;
+}
+.page-title h1 {
+  font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+  color: #c9a45c; margin-bottom: 10px; font-weight: 600;
+}
+.page-title h2 {
+  font-size: 38px; font-weight: 800; color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+.page-title p {
+  margin-top: 12px; color: #999; font-size: 15px; line-height: 1.6;
+}
+
+/* ── STATUS BANNER ── */
+.status-banner {
+  max-width: 760px; margin: 0 auto 32px;
+  padding: 0 24px;
+  display: none;
+}
+.status-banner.open {
+  display: block;
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+}
+.status-pill.open {
+  background: rgba(57,255,20,0.1); border: 1px solid rgba(57,255,20,0.4); color: #39ff14;
+}
+.status-pill.closed {
+  background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.4); color: #ff5050;
+}
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; animation: dot-pulse 1.5s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── SERVICE PICKER ── */
+.services-grid {
+  max-width: 760px; margin: 0 auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.service-card {
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 20px 18px;
+  cursor: pointer; transition: all 0.25s ease;
+  position: relative; overflow: hidden;
+}
+.service-card:hover {
+  border-color: rgba(201,164,92,0.5);
+  background: rgba(201,164,92,0.06);
+  transform: translateY(-3px);
+}
+.service-card.selected {
+  border-color: #c9a45c;
+  background: rgba(201,164,92,0.12);
+  box-shadow: 0 0 20px rgba(201,164,92,0.2);
+}
+.service-card.closed-service {
+  opacity: 0.4; cursor: not-allowed; pointer-events: none;
+}
+.service-icon { font-size: 28px; margin-bottom: 10px; }
+.service-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.service-desc { font-size: 12px; color: #888; line-height: 1.4; }
+.service-tag {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 20px;
+}
+.service-tag.open-tag { background: rgba(57,255,20,0.15); color: #39ff14; }
+.service-tag.closed-tag { background: rgba(255,80,80,0.15); color: #ff5050; }
+
+/* ── FORM ── */
+.commission-form {
+  max-width: 760px; margin: 0 auto 100px;
+  padding: 0 24px;
+  display: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.commission-form.visible {
+  display: block;
+}
+.commission-form.shown {
+  opacity: 1; transform: translateY(0);
+}
+
+.form-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 48px 48px;
+}
+
+.form-section-title {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: #c9a45c; font-weight: 700; margin-bottom: 24px;
+}
+
+.form-row { margin-bottom: 22px; }
+.form-row label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: #bbb; margin-bottom: 8px; letter-spacing: 0.5px;
+}
+
+.form-row input,
+.form-row textarea,
+.form-row select {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 14px 16px;
+  color: #fff; font-size: 15px; font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus {
+  border-color: rgba(201,164,92,0.6);
+  background: rgba(201,164,92,0.06);
+}
+.form-row select option { background: #1a1a1a; color: #fff; }
+.form-row textarea { resize: vertical; min-height: 120px; }
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.submit-btn {
+  width: 100%; margin-top: 12px;
+  padding: 16px 32px; border-radius: 50px;
+  background: linear-gradient(135deg, #c9a45c, #e0c07a);
+  color: #111; font-size: 15px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: none; cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(201,164,92,0.4);
+}
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ── THANK YOU SCREEN ── */
+.thankyou {
+  max-width: 760px; margin: 0 auto;
+  padding: 60px 24px 100px; display: none; text-align: center;
+  min-height: 50vh;
+  align-items: center; justify-content: center; flex-direction: column;
+}
+.thankyou.visible { display: flex; }
+.thankyou-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,164,92,0.3);
+  border-radius: 24px; padding: 64px 48px;
+  box-shadow: 0 0 60px rgba(201,164,92,0.1);
+}
+.thankyou-icon { font-size: 56px; margin-bottom: 20px; animation: pop-in 0.5s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.thankyou-card h3 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+.thankyou-card p  { font-size: 16px; color: #999; line-height: 1.7; }
+.thankyou-card .ref {
+  margin-top: 24px; display: inline-block;
+  background: rgba(201,164,92,0.1); border: 1px solid rgba(201,164,92,0.3);
+  border-radius: 12px; padding: 10px 20px;
+  font-size: 13px; color: #c9a45c; letter-spacing: 1px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: rgba(20,20,20,0.97);
+  backdrop-filter: blur(10px);
+  color: #ccc; padding: 48px 40px 28px;
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px; padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand img.footer-logo { height: 48px; width: auto; margin-bottom: 12px; filter: brightness(0.85); }
+.footer-brand p { font-size: 13px; color: #888; line-height: 1.6; }
+.footer-col h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: #888; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-social { display: flex; gap: 14px; margin-top: 4px; flex-wrap: wrap; }
+.footer-social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15); color: #aaa;
+  text-decoration: none; font-size: 15px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.footer-social a:hover { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(255,255,255,0.08); }
+.bee-footer { display: block; margin: 18px 0 0; width: 64px; animation: bee-float 3s ease-in-out infinite; }
+@keyframes bee-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.footer-bottom {
+  max-width: 960px; margin: 22px auto 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #555;
+}
+
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .form-card { padding: 32px 24px; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="img/cat.mp4" type="video/mp4">
+</video>
+
+<header>
+  <div class="header-logo">
+    <a href="index.html"><img src="web icones/Haru.png" alt="Haruto"></a>
+  </div>
+  <nav class="header-nav">
+    <a href="About me.html" class="nav-btn">About</a>
+    <a href="artwork.html" class="nav-btn">Artwork</a>
+    <a href="commission.html" class="nav-btn active">Commission</a>
+  </nav>
+  <div class="header-menu">
+    <img src="web icones/menu.png" alt="Menu">
+  </div>
+</header>
+
+<main>
+
+<div class="page-title">
+  <h1>Work with me</h1>
+  <h2>Commission</h2>
+  <p>Pick a service below, fill in the details, and I'll get back to you.</p>
+</div>
+
+<!-- Status banner -->
+<div class="status-banner open" id="status-banner">
+  <span class="status-pill open" id="status-pill">
+    <span class="status-dot"></span>
+    <span id="status-text">Commissions open</span>
+  </span>
+</div>
+
+<!-- Step 1: Service picker -->
+<div class="services-grid" id="services-grid">
+
+  <div class="service-card" data-service="Illustration" onclick="selectService(this)">
+    <div class="service-icon">✏️</div>
+    <div class="service-name">Illustration</div>
+    <div class="service-desc">Characters, scenes, editorial or personal artwork</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+  <div class="service-card" data-service="Poster Design" onclick="selectService(this)">
+    <div class="service-icon">🖼️</div>
+    <div class="service-name">Poster Design</div>
+    <div class="service-desc">Event posters, fan art prints, typographic pieces</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+  <div class="service-card" data-service="3D Modeling" onclick="selectService(this)">
+    <div class="service-icon">🧊</div>
+    <div class="service-name">3D Modeling</div>
+    <div class="service-desc">Hard surface models, assets, renders in Maya</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+  <div class="service-card" data-service="Digital Art" onclick="selectService(this)">
+    <div class="service-icon">🎨</div>
+    <div class="service-name">Digital Art</div>
+    <div class="service-desc">Portraits, concept art, stylized digital painting</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+  <div class="service-card" data-service="Graphic Design" onclick="selectService(this)">
+    <div class="service-icon">⚡</div>
+    <div class="service-name">Graphic Design</div>
+    <div class="service-desc">Logos, branding, layouts, visual identity</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+  <div class="service-card" data-service="Other" onclick="selectService(this)">
+    <div class="service-icon">💬</div>
+    <div class="service-name">Something Else</div>
+    <div class="service-desc">Got a different idea? Tell me about it</div>
+    <span class="service-tag open-tag">Open</span>
+  </div>
+
+</div>
+
+<!-- Step 2: Form -->
+<div class="commission-form" id="commission-form">
+  <div class="form-card">
+    <div class="form-section-title" id="form-service-label">Commission Request</div>
+
+    <div class="form-row">
+      <label>Your Name</label>
+      <input type="text" id="f-name" placeholder="e.g. Alex Rivera">
+    </div>
+
+    <div class="form-row">
+      <label>Your Email</label>
+      <input type="email" id="f-email" placeholder="you@example.com">
+    </div>
+
+    <div class="form-row">
+      <label>Describe what you want</label>
+      <textarea id="f-desc" placeholder="Be as detailed as possible — style, mood, references, size, intended use..."></textarea>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-row">
+        <label>Budget (USD)</label>
+        <select id="f-budget">
+          <option value="">Select a range</option>
+          <option>Under $50</option>
+          <option>$50 – $100</option>
+          <option>$100 – $250</option>
+          <option>$250 – $500</option>
+          <option>$500+</option>
+          <option>Let's discuss</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Deadline</label>
+        <input type="date" id="f-deadline">
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">Send Request</button>
+  </div>
+</div>
+
+<!-- Thank you screen -->
+<div class="thankyou" id="thankyou">
+  <div class="thankyou-card">
+    <div class="thankyou-icon">🙏</div>
+    <h3>Request received.</h3>
+    <p>Thanks for reaching out. I'll review your request and get back to you at the email you provided. This usually takes 1–3 days.</p>
+    <div class="ref" id="ref-number"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  var selectedService = null;
+
+  // Load service statuses from PHP API
+  function loadServiceStatuses() {
+    fetch('get_statuses.php?t=' + Date.now())
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var banner = document.getElementById('status-banner');
+        var pill   = document.getElementById('status-pill');
+        var txt    = document.getElementById('status-text');
+        banner.classList.add('open');
+
+        if (!data.global_open) {
+          pill.className = 'status-pill closed';
+          txt.textContent = 'Commissions currently closed';
+          document.querySelectorAll('.service-card').forEach(function(c) {
+            c.classList.add('closed-service');
+            c.querySelector('.service-tag').className = 'service-tag closed-tag';
+            c.querySelector('.service-tag').textContent = 'Closed';
+          });
+        } else {
+          pill.className = 'status-pill open';
+          txt.textContent = 'Commissions open';
+          document.querySelectorAll('.service-card').forEach(function(c) {
+            var svc = c.getAttribute('data-service');
+            var tag = c.querySelector('.service-tag');
+            if (data.services && data.services[svc] === false) {
+              c.classList.add('closed-service');
+              tag.className = 'service-tag closed-tag';
+              tag.textContent = 'Closed';
+            } else {
+              tag.className = 'service-tag open-tag';
+              tag.textContent = 'Open';
+            }
+          });
+        }
+      })
+      .catch(function() {
+        // If API not reachable just show everything open
+        document.getElementById('status-banner').classList.add('open');
+      });
+  }
+
+  function selectService(card) {
+    document.querySelectorAll('.service-card').forEach(function(c) {
+      c.classList.remove('selected');
+    });
+    card.classList.add('selected');
+    selectedService = card.getAttribute('data-service');
+
+    var form = document.getElementById('commission-form');
+    document.getElementById('form-service-label').textContent = selectedService + ' — Commission Request';
+    form.classList.add('visible');
+    setTimeout(function() { form.classList.add('shown'); }, 10);
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function submitForm() {
+    var name     = document.getElementById('f-name').value.trim();
+    var email    = document.getElementById('f-email').value.trim();
+    var desc     = document.getElementById('f-desc').value.trim();
+    var budget   = document.getElementById('f-budget').value;
+    var deadline = document.getElementById('f-deadline').value;
+
+    if (!name || !email || !desc || !budget) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    fetch('submit_commission.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service:     selectedService,
+        name:        name,
+        email:       email,
+        description: desc,
+        budget:      budget,
+        deadline:    deadline || 'Flexible'
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.success) {
+        // Show thank you
+        document.getElementById('commission-form').classList.remove('visible','shown');
+        document.getElementById('services-grid').style.display = 'none';
+        document.getElementById('status-banner').style.display = 'none';
+        document.querySelector('.page-title').style.display = 'none';
+        document.getElementById('ref-number').textContent = 'Reference: ' + data.ref;
+        document.getElementById('thankyou').classList.add('visible');
+      } else {
+        alert(data.error || 'Something went wrong. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Send Request';
+      }
+    })
+    .catch(function() {
+      alert('Could not connect to the server. Make sure XAMPP is running.');
+      btn.disabled = false;
+      btn.textContent = 'Send Request';
+    });
+  }
+
+  loadServiceStatuses();
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="web icones/Haru.png" alt="Haruto" class="footer-logo">
+      <p>Original artwork by Jason Yagolum — illustrations, digital art, and posters crafted with care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About me.html">About Me</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="commission.html">Commission</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <div class="footer-social">
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Instagram">&#9737;</a>
+        <a href="#" title="DeviantArt">DA</a>
+        <a href="#" title="Email">@</a>
+      </div>
+      <img src="img/bee.gif" class="bee-footer" alt="">
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jason Yagolum. All rights reserved.</span>
+    <span>Made with ♥</span>
+  </div>
+</footer>
+
+</body>
+</html>

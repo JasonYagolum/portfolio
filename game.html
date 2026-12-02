@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Game Assets — Jason Yagolum</title>
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+body {
+  background-color: #f5f5dc;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background-color: rgba(30, 30, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 24px 24px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: #ddd;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(201,164,92,0.18);
+  border-color: rgba(201,164,92,0.7);
+  color: #c9a45c;
+}
+
+.header-menu img {
+  height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+
+/* ── PAGE TITLE ── */
+.page-title {
+  text-align: center;
+  padding: 52px 20px 12px;
+}
+
+.page-title h1 {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c9a45c;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.page-title h2 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* ── CATEGORY LINK BUTTONS ── */
+.category-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 28px 20px 44px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cat-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.09);
+  color: #ddd;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+  backdrop-filter: blur(6px);
+}
+
+.cat-btn:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.55);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.cat-btn.active {
+  background: rgba(201,164,92,0.18);
+  border-color: rgba(201,164,92,0.7);
+  color: #c9a45c;
+}
+
+/* ── MASONRY GRID ── */
+.gallery-grid {
+  columns: 3;
+  column-gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 72px;
+  padding: 0 32px;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 22px 56px rgba(0,0,0,0.48);
+}
+
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:hover video {
+  transform: scale(1.06);
+}
+
+/* Items with no background asset get a flat plate instead of a flush image */
+.gallery-item.no-bg {
+  background-color: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.gallery-item.no-bg img {
+  width: auto;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.gallery-item.no-bg:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0,0,0,0.78) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px 18px;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.overlay-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.overlay-tag {
+  color: #c9a45c;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: 860px;
+  width: 100%;
+}
+
+.lightbox-inner img,
+.lightbox-inner video {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 24px 72px rgba(0,0,0,0.7);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  line-height: 38px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.28);
+}
+
+.lightbox-caption {
+  color: #ccc;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: rgba(20, 20, 20, 0.97);
+  backdrop-filter: blur(10px);
+  color: #ccc;
+  padding: 48px 40px 28px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand img.footer-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 12px;
+  filter: brightness(0.85);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #888;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #aaa;
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-social a:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.bee-footer {
+  display: block;
+  margin: 18px 0 0;
+  width: 64px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.footer-bottom {
+  max-width: 960px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #555;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 760px) {
+  .gallery-grid { columns: 2; padding: 0 16px; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { columns: 1; max-width: 360px; padding: 0 20px; }
+  .page-title h2 { font-size: 28px; }
+  .header-nav { gap: 5px; }
+  .nav-btn { padding: 7px 12px; font-size: 10px; letter-spacing: 1.5px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="img/japanese2.mp4" type="video/mp4">
+</video>
+
+<header>
+  <div class="header-logo">
+    <a href="main.html"><img src="web icones/Haru.png" alt="Haruto"></a>
+  </div>
+  <nav class="header-nav">
+    <a href="About me.html" class="nav-btn">About</a>
+    <a href="artwork.html" class="nav-btn">Artwork</a>
+  </nav>
+  <div class="header-menu">
+    <img src="web icones/menu.png" alt="Menu">
+  </div>
+</header>
+
+<div class="page-title">
+  <h1>Collection</h1>
+  <h2>Game Assets</h2>
+</div>
+
+<div class="category-bar">
+  <a href="Illustration.html" class="cat-btn">Illust</a>
+  <a href="photography.html" class="cat-btn">Photography</a>
+  <a href="digital art.html" class="cat-btn">Digital</a>
+  <a href="poster.html" class="cat-btn">Poster</a>
+  <a href="video.html" class="cat-btn">Video</a>
+  <a href="website.html" class="cat-btn">Website</a>
+  <a href="3d.html" class="cat-btn">Modeling</a>
+</div>
+
+<div class="gallery-grid">
+
+  <!-- 1: full drawing, has its own background -->
+  <div class="gallery-item" onclick="openLightbox('img','Game/1.png','Piece No. 1','Illustration')">
+    <img src="Game/1.png" alt="Game asset 1">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Piece No. 1</div>
+      <div class="overlay-tag">Illustration</div>
+    </div>
+  </div>
+
+  <!-- 2: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/2.png','Asset No. 2','Game Asset')">
+    <img src="Game/2.png" alt="Game asset 2">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 2</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 3: gif, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/3.gif','Asset No. 3','Animated')">
+    <img src="Game/3.gif" alt="Game asset 3">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 3</div>
+      <div class="overlay-tag">Animated</div>
+    </div>
+  </div>
+
+  <!-- 4: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/4.png','Asset No. 4','Game Asset')">
+    <img src="Game/4.png" alt="Game asset 4">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 4</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 5: video -->
+  <div class="gallery-item" onclick="openLightbox('video','Game/5.mp4','Piece No. 5','Video')">
+    <video muted loop autoplay>
+      <source src="Game/5.mp4" type="video/mp4">
+    </video>
+    <div class="gallery-overlay">
+      <div class="overlay-title">Piece No. 5</div>
+      <div class="overlay-tag">Video</div>
+    </div>
+  </div>
+
+  <!-- 7: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/7.png','Asset No. 7','Game Asset')">
+    <img src="Game/7.png" alt="Game asset 7">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 7</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 8: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/8.png','Asset No. 8','Game Asset')">
+    <img src="Game/8.png" alt="Game asset 8">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 8</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 9: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/9.png','Asset No. 9','Game Asset')">
+    <img src="Game/9.png" alt="Game asset 9">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 9</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 10: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/10.png','Asset No. 10','Game Asset')">
+    <img src="Game/10.png" alt="Game asset 10">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 10</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 11: poster -->
+  <div class="gallery-item" onclick="openLightbox('img','Game/11.png','Poster No. 11','Poster')">
+    <img src="Game/11.png" alt="Game asset 11">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Poster No. 11</div>
+      <div class="overlay-tag">Poster</div>
+    </div>
+  </div>
+
+  <!-- 12: poster -->
+  <div class="gallery-item" onclick="openLightbox('img','Game/12.png','Poster No. 12','Poster')">
+    <img src="Game/12.png" alt="Game asset 12">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Poster No. 12</div>
+      <div class="overlay-tag">Poster</div>
+    </div>
+  </div>
+
+  <!-- 13: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/13.png','Asset No. 13','Game Asset')">
+    <img src="Game/13.png" alt="Game asset 13">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 13</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 14: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/14.png','Asset No. 14','Game Asset')">
+    <img src="Game/14.png" alt="Game asset 14">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 14</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- 15: asset, no background -->
+  <div class="gallery-item no-bg" onclick="openLightbox('img','Game/15.png','Asset No. 15','Game Asset')">
+    <img src="Game/15.png" alt="Game asset 15">
+    <div class="gallery-overlay">
+      <div class="overlay-title">Asset No. 15</div>
+      <div class="overlay-tag">Game Asset</div>
+    </div>
+  </div>
+
+  <!-- Add more .gallery-item blocks here as your collection grows -->
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <div class="lightbox-close" onclick="closeLightbox()">×</div>
+    <img id="lightbox-img" src="" alt="" style="display:none;">
+    <video id="lightbox-video" muted loop autoplay controls style="display:none;"></video>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <img src="web icones/Haru.png" alt="Haruto" class="footer-logo">
+      <p>Original artwork by Jason Yagolum — illustrations, digital art, and posters crafted with care.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="main.html">Home</a></li>
+        <li><a href="About me.html">About Me</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="Illustration.html">Illustration</a></li>
+        <li><a href="poster.html">Posters</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <div class="footer-social">
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Instagram">&#9737;</a>
+        <a href="#" title="DeviantArt">DA</a>
+        <a href="#" title="Email">@</a>
+      </div>
+      <img src="img/bee.gif" class="bee-footer" alt="">
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jason Yagolum. All rights reserved.</span>
+    <span>Made with ♥</span>
+  </div>
+</footer>
+
+<script>
+  function openLightbox(type, src, title, tag) {
+    var imgEl = document.getElementById('lightbox-img');
+    var videoEl = document.getElementById('lightbox-video');
+
+    if (type === 'video') {
+      videoEl.innerHTML = '<source src="' + src + '" type="video/mp4">';
+      videoEl.style.display = 'block';
+      imgEl.style.display = 'none';
+      videoEl.load();
+      videoEl.play();
+    } else {
+      imgEl.src = src;
+      imgEl.style.display = 'block';
+      videoEl.style.display = 'none';
+      videoEl.pause();
+    }
+
+    document.getElementById('lightbox-caption').textContent = title + ' — ' + tag;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('lightbox-video').pause();
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>

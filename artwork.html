@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Artwork — Jason Yagolum</title>
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+body {
+  background-color: #111;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background-color: rgba(30, 30, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 24px 24px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: header-drop 0.7s ease forwards;
+}
+
+@keyframes header-drop {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: #ddd;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(201,164,92,0.18);
+  border-color: rgba(201,164,92,0.7);
+  color: #c9a45c;
+}
+
+.header-menu img {
+  height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+
+/* ── PAGE TITLE ── */
+.page-title {
+  text-align: center;
+  padding: 52px 20px 40px;
+}
+
+.page-title h1 {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c9a45c;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.page-title h2 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* ── GALLERY GRID ── */
+.gallery {
+  max-width: 1100px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ── GALLERY CARD ── */
+.gallery-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: visible; /* let pseudo-element border show */
+  background: #1a1a1a;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: card-rise 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* clip the thumbnail inside the card */
+.gallery-card .thumb,
+.gallery-card video.thumb {
+  border-radius: 16px;
+}
+
+/* shared pseudo-element base — the animated border lives here */
+.gallery-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.gallery-card:hover::before {
+  opacity: 1;
+}
+
+/* ── 1. Illustration — rotating gold/orange conic gradient ── */
+.gallery-card:nth-child(1)::before {
+  background: conic-gradient(from var(--a, 0deg), #c9a45c, #e67e56, #f0c97a, #c9a45c);
+  animation: spin-border 3s linear infinite;
+}
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin-border {
+  to { --a: 360deg; }
+}
+
+/* ── 2. Game Art — neon green pulse glow ── */
+.gallery-card:nth-child(2)::before {
+  background: transparent;
+  border: 2px solid #39ff14;
+  box-shadow: 0 0 8px #39ff14, 0 0 20px #39ff14, inset 0 0 8px rgba(57,255,20,0.1);
+  animation: neon-pulse 1.8s ease-in-out infinite;
+}
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 6px #39ff14, 0 0 18px #39ff14; border-color: #39ff14; }
+  50%       { box-shadow: 0 0 14px #39ff14, 0 0 40px #39ff14; border-color: #a0ff80; }
+}
+
+/* ── 3. Photography — silver shimmer sweep ── */
+.gallery-card:nth-child(3)::before {
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%);
+  background-size: 250% 100%;
+  border: 2px solid rgba(200,200,200,0.35);
+  animation: shimmer-sweep 2.5s linear infinite;
+}
+@keyframes shimmer-sweep {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ── 4. Digital Art — purple/pink rotating gradient ── */
+.gallery-card:nth-child(4)::before {
+  background: conic-gradient(#926ed1, #e056d7, #5b9ef5, #926ed1);
+  animation: spin-reverse 4s linear infinite;
+  border-radius: 20px;
+}
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+/* ── 5. Posters — dashed marching ants border ── */
+.gallery-card:nth-child(5)::before {
+  background: none;
+  border: 2px dashed #c9a45c;
+  animation: march 1.2s linear infinite;
+  border-radius: 20px;
+}
+@keyframes march {
+  from { border-dash-offset: 0; stroke-dashoffset: 0; rotate: 0deg; }
+  to   { outline-offset: 4px; rotate: 0.5deg; }
+}
+/* fallback march using outline trick */
+.gallery-card:nth-child(5) {
+  outline: 2px dashed #c9a45c;
+  outline-offset: 2px;
+  animation: card-rise 0.6s ease forwards, march-outline 0.8s linear infinite;
+}
+@keyframes march-outline {
+  0%   { outline-color: #c9a45c; outline-offset: 2px; }
+  50%  { outline-color: #f0e0a0; outline-offset: 4px; }
+  100% { outline-color: #c9a45c; outline-offset: 2px; }
+}
+
+/* ── 6. Video — electric blue scanner line ── */
+.gallery-card:nth-child(6)::before {
+  background: linear-gradient(180deg, transparent 0%, rgba(0,180,255,0.5) 50%, transparent 100%);
+  background-size: 100% 40px;
+  border: 2px solid rgba(0,180,255,0.5);
+  animation: scan-line 2s ease-in-out infinite;
+}
+@keyframes scan-line {
+  0%   { background-position: 0 -40px; box-shadow: 0 0 10px rgba(0,180,255,0.4); }
+  100% { background-position: 0 110%; box-shadow: 0 0 20px rgba(0,180,255,0.7); }
+}
+
+/* ── 7. Websites — teal corner brackets ── */
+.gallery-card:nth-child(7)::before {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  box-shadow:
+    inset  8px  8px 0 0 #2d9c92,
+    inset -8px  8px 0 0 #2d9c92,
+    inset  8px -8px 0 0 #2d9c92,
+    inset -8px -8px 0 0 #2d9c92;
+  animation: brackets-pulse 2s ease-in-out infinite;
+}
+@keyframes brackets-pulse {
+  0%, 100% { box-shadow: inset 8px 8px 0 0 #2d9c92, inset -8px 8px 0 0 #2d9c92, inset 8px -8px 0 0 #2d9c92, inset -8px -8px 0 0 #2d9c92; }
+  50%       { box-shadow: inset 14px 14px 0 0 #6cc4bb, inset -14px 14px 0 0 #6cc4bb, inset 14px -14px 0 0 #6cc4bb, inset -14px -14px 0 0 #6cc4bb; }
+}
+
+/* ── 8. 3D — molten gold spinning thick border ── */
+.gallery-card:nth-child(8)::before {
+  background: conic-gradient(#c18c26 0%, #ffe08a 25%, #c18c26 50%, #7a5100 75%, #c18c26 100%);
+  padding: 3px;
+  animation: spin-border 2s linear infinite;
+  filter: blur(1px);
+}
+.gallery-card:nth-child(8)::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #1a1a1a;
+  border-radius: 17px;
+  z-index: -1;
+}
+
+/* staggered entrance */
+.gallery-card:nth-child(1) { animation-delay: 0.05s; }
+.gallery-card:nth-child(2) { animation-delay: 0.12s; }
+.gallery-card:nth-child(3) { animation-delay: 0.19s; }
+.gallery-card:nth-child(4) { animation-delay: 0.26s; }
+.gallery-card:nth-child(5) { animation-delay: 0.33s; }
+.gallery-card:nth-child(6) { animation-delay: 0.40s; }
+.gallery-card:nth-child(7) { animation-delay: 0.47s; }
+.gallery-card:nth-child(8) { animation-delay: 0.54s; }
+
+@keyframes card-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── THUMBNAIL ── */
+.gallery-card .thumb,
+.gallery-card video.thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: brightness(0.88);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gallery-card:hover .thumb {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+
+/* ── OVERLAY LABEL ── */
+.gallery-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 36px 20px 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateY(4px);
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .gallery-label {
+  transform: translateY(0);
+}
+
+.gallery-label .cat {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c9a45c;
+  font-weight: 700;
+}
+
+.gallery-label .name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+/* ── ARROW HINT ── */
+.gallery-label .arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,164,92,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9a45c;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-card:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: rgba(20, 20, 20, 0.97);
+  backdrop-filter: blur(10px);
+  color: #ccc;
+  padding: 48px 40px 28px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand img.footer-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 12px;
+  filter: brightness(0.85);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #888;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #aaa;
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-social a:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.bee-footer {
+  display: block;
+  margin: 18px 0 0;
+  width: 64px;
+  animation: bee-float 3s ease-in-out infinite;
+}
+
+@keyframes bee-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.footer-bottom {
+  max-width: 960px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #555;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 14px; }
+  .page-title h2 { font-size: 28px; }
+  .header-nav { gap: 5px; }
+  .nav-btn { padding: 7px 12px; font-size: 10px; letter-spacing: 1.5px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 380px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="img/night.mp4" type="video/mp4">
+</video>
+
+<header>
+  <div class="header-logo">
+    <a href="index.html"><img src="web icones/Haru.png" alt="Haruto"></a>
+  </div>
+  <nav class="header-nav">
+    <a href="About me.html" class="nav-btn">About</a>
+    <a href="artwork.html" class="nav-btn active">Artwork</a>
+  </nav>
+  <div class="header-menu">
+    <img src="web icones/menu.png" alt="Menu">
+  </div>
+</header>
+
+<div class="page-title">
+  <h1>Selected Works</h1>
+  <h2>Artwork</h2>
+</div>
+
+<main>
+  <div class="gallery">
+
+    <a href="Illustration.html" class="gallery-card">
+      <img class="thumb" src="draw/1a.jpeg" alt="Illustration">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Illustration</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="game.html" class="gallery-card">
+      <img class="thumb" src="Game/3.gif" alt="Game Art">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Game Art</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="photography.html" class="gallery-card">
+      <img class="thumb" src="photography/photo.png" alt="Photography">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Photography</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="digital art.html" class="gallery-card">
+      <img class="thumb" src="Digital/5.png" alt="Digital Art">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Digital Art</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="poster.html" class="gallery-card">
+      <img class="thumb" src="Poster/3d.png" alt="Posters">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Posters</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="video.html" class="gallery-card">
+      <video class="thumb" autoplay muted loop playsinline>
+        <source src="video/3.mp4" type="video/mp4">
+      </video>
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Video</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="website.html" class="gallery-card">
+      <img class="thumb" src="websites/1.jpeg" alt="Websites">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">Websites</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="3d.html" class="gallery-card">
+      <img class="thumb" src="3D/11.png" alt="3D">
+      <div class="gallery-label">
+        <span class="cat">Category</span>
+        <span class="name">3D</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <img src="web icones/Haru.png" alt="Haruto" class="footer-logo">
+      <p>Original artwork by Jason Yagolum — illustrations, digital art, and posters crafted with care.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About me.html">About Me</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="Illustration.html">Illustration</a></li>
+        <li><a href="poster.html">Posters</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <div class="footer-social">
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Instagram">&#9737;</a>
+        <a href="#" title="DeviantArt">DA</a>
+        <a href="#" title="Email">@</a>
+      </div>
+      <img src="img/bee.gif" class="bee-footer" alt="">
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jason Yagolum. All rights reserved.</span>
+    <span>Made with ♥</span>
+  </div>
+</footer>
+
+</body>
+</html>

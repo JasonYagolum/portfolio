@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>About — Jason Yagolum</title>
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+body {
+  background-color: #f5f5dc;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background-color: rgba(30, 30, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 24px 24px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: header-drop 0.7s ease forwards;
+}
+
+@keyframes header-drop {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: #ddd;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(201,164,92,0.18);
+  border-color: rgba(201,164,92,0.7);
+  color: #c9a45c;
+}
+
+.header-menu img {
+  height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+
+/* ── PAGE TITLE ── */
+.page-title {
+  text-align: center;
+  padding: 52px 20px 12px;
+}
+
+.page-title h1 {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c9a45c;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.page-title h2 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* ── ABOUT CARD ── */
+main.content {
+  max-width: 760px;
+  margin: 56px auto 90px;
+  padding: 56px 60px;
+  background: rgba(255,255,255,0.94);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  border: 3px solid transparent;
+
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+
+  opacity: 0;
+  transform: translateY(24px);
+  animation: card-rise 0.8s ease 0.25s forwards;
+  will-change: transform;
+
+  transition: border-radius 0.6s cubic-bezier(.4,0,.2,1),
+              box-shadow 0.6s ease,
+              border-color 0.6s ease,
+              background 0.6s ease;
+}
+
+@keyframes card-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Per-state card shapes + accent colors ── */
+main.content.state-1 {
+  border-radius: 60px 24px 70px 24px;
+  border-color: rgba(230,126,86,0.5);
+  box-shadow: 0 24px 70px rgba(230,126,86,0.35);
+}
+main.content.state-2 {
+  border-radius: 16px 48px 16px 48px;
+  border-color: rgba(45,156,146,0.5);
+  box-shadow: 0 24px 70px rgba(45,156,146,0.35);
+}
+main.content.state-3 {
+  border-radius: 50% 16px 50% 16px / 30% 16px 30% 16px;
+  border-color: rgba(146,110,209,0.5);
+  box-shadow: 0 24px 70px rgba(146,110,209,0.35);
+}
+main.content.state-4 {
+  border-radius: 8px 56px 8px 56px;
+  border-color: rgba(193,140,38,0.55);
+  box-shadow: 0 24px 70px rgba(193,140,38,0.4);
+}
+
+main.content.pulse {
+  transform: scale(1.012);
+  transition: transform 0.15s ease, border-radius 0.6s cubic-bezier(.4,0,.2,1),
+              box-shadow 0.6s ease, border-color 0.6s ease, background 0.6s ease;
+}
+
+main.content.pulse-out {
+  transform: scale(1);
+  transition: transform 0.3s ease, border-radius 0.6s cubic-bezier(.4,0,.2,1),
+              box-shadow 0.6s ease, border-color 0.6s ease, background 0.6s ease;
+}
+
+.about-text {
+  flex: 1;
+  text-align: left;
+}
+
+.about-eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c9a45c;
+  font-weight: 700;
+  margin-bottom: 14px;
+  transition: color 0.5s ease;
+}
+
+main.content.state-1 .about-eyebrow { color: #e67e56; }
+main.content.state-2 .about-eyebrow { color: #2d9c92; }
+main.content.state-3 .about-eyebrow { color: #926ed1; }
+main.content.state-4 .about-eyebrow { color: #c18c26; }
+
+.about-text p {
+  color: #2a2a2a;
+  font-size: 17px;
+  line-height: 1.75;
+  transition: opacity 0.2s ease;
+}
+
+/* ── Art zone ── */
+.about-art {
+  flex-shrink: 0;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  perspective: 800px;
+  position: relative;
+}
+
+.shape-layer {
+  position: absolute;
+  inset: -20px;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.about-art.state-1 .shape-layer.shapes-dots,
+.about-art.state-2 .shape-layer.shapes-blobs,
+.about-art.state-3 .shape-layer.shapes-confetti,
+.about-art.state-4 .shape-layer.shapes-rings {
+  opacity: 1;
+}
+
+.shapes-dots circle {
+  animation: shape-drift 3.5s ease-in-out infinite;
+}
+.shapes-blobs path {
+  animation: shape-pulse 4s ease-in-out infinite;
+}
+.shapes-confetti polygon {
+  animation: shape-spin 3s linear infinite;
+  transform-origin: center;
+}
+.shapes-rings circle {
+  animation: shape-ring 2.4s ease-out infinite;
+}
+
+@keyframes shape-drift {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes shape-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+@keyframes shape-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shape-ring {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.about-art-float {
+  width: 70%;
+  position: relative;
+  z-index: 1;
+  animation: art-float 4s ease-in-out infinite;
+}
+
+.about-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter 0.25s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.about-art:hover .about-art-float img {
+  filter: drop-shadow(0 8px 20px rgba(201,164,92,0.55));
+}
+
+.about-art-float.flip img {
+  animation: art-flip 0.6s cubic-bezier(.4,.2,.2,1);
+}
+
+@keyframes art-flip {
+  0%   { transform: rotateY(0deg) scale(1); }
+  50%  { transform: rotateY(90deg) scale(0.85); }
+  51%  { transform: rotateY(-90deg) scale(0.85); }
+  100% { transform: rotateY(0deg) scale(1); }
+}
+
+@keyframes art-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(2deg); }
+}
+
+@media (max-width: 600px) {
+  main.content {
+    flex-direction: column;
+    padding: 40px 28px;
+    margin: 40px 16px 70px;
+    text-align: center;
+  }
+  .about-text { text-align: center; }
+  .about-art { width: 170px; height: 170px; }
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: rgba(20, 20, 20, 0.97);
+  backdrop-filter: blur(10px);
+  color: #ccc;
+  padding: 48px 40px 28px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand img.footer-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 12px;
+  filter: brightness(0.85);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #888;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #aaa;
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-social a:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.bee-footer {
+  display: block;
+  margin: 18px 0 0;
+  width: 64px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.footer-bottom {
+  max-width: 960px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #555;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+  .page-title h2 { font-size: 28px; }
+  .header-nav { gap: 5px; }
+  .nav-btn { padding: 7px 12px; font-size: 10px; letter-spacing: 1.5px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="img/Tree.mp4" type="video/mp4">
+</video>
+
+<header>
+  <div class="header-logo">
+    <a href="index.html"><img src="web icones/Haru.png" alt="Haruto"></a>
+  </div>
+  <nav class="header-nav">
+    <a href="About me.html" class="nav-btn active">About</a>
+    <a href="artwork.html" class="nav-btn">Artwork</a>
+  </nav>
+  <div class="header-menu">
+    <img src="web icones/menu.png" alt="Menu">
+  </div>
+</header>
+
+<div class="page-title">
+  <h1>Hello, I'm Haru</h1>
+  <h2>About Me</h2>
+</div>
+
+<main class="content">
+  <div class="about-text">
+    <div class="about-eyebrow">Graphic Designer</div>
+    <p>
+      I'm a graphic designer with a passion for visual storytelling. While I work across the full design spectrum, drawing is the skill closest to my heart — it's where every idea starts, rough lines on paper turning into something that feels alive. From hand-drawn illustrations to polished digital pieces, I bring the same love of craft to everything I create.
+    </p>
+  </div>
+  <div class="about-art" id="about-art" onclick="cycleGif()">
+
+    <!-- State 1: drifting dots -->
+    <svg class="shape-layer shapes-dots" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30"  cy="40"  r="7"  fill="#e67e56" style="animation-delay:0s"/>
+      <circle cx="230" cy="60"  r="5"  fill="#f0a07e" style="animation-delay:.4s"/>
+      <circle cx="210" cy="210" r="8"  fill="#e67e56" style="animation-delay:.8s"/>
+      <circle cx="40"  cy="220" r="5"  fill="#f0a07e" style="animation-delay:1.2s"/>
+      <circle cx="20"  cy="130" r="4"  fill="#e67e56" style="animation-delay:1.6s"/>
+      <circle cx="240" cy="140" r="6"  fill="#f0a07e" style="animation-delay:2s"/>
+    </svg>
+
+    <!-- State 2: soft pulsing blobs -->
+    <svg class="shape-layer shapes-blobs" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30,40 Q10,80 30,110 Q50,140 20,160" stroke="#2d9c92" stroke-width="10" fill="none" stroke-linecap="round" style="animation-delay:0s"/>
+      <path d="M230,50 Q250,90 225,120" stroke="#6cc4bb" stroke-width="10" fill="none" stroke-linecap="round" style="animation-delay:.5s"/>
+      <path d="M210,220 Q235,200 220,170" stroke="#2d9c92" stroke-width="10" fill="none" stroke-linecap="round" style="animation-delay:1s"/>
+      <path d="M35,215 Q15,190 35,165" stroke="#6cc4bb" stroke-width="10" fill="none" stroke-linecap="round" style="animation-delay:1.5s"/>
+    </svg>
+
+    <!-- State 3: spinning confetti triangles -->
+    <svg class="shape-layer shapes-confetti" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,30 45,30 30,50"  fill="#926ed1" style="animation-delay:0s"/>
+      <polygon points="225,45 240,55 220,65" fill="#bb9ce8" style="animation-delay:.3s"/>
+      <polygon points="220,200 235,215 210,220" fill="#926ed1" style="animation-delay:.6s"/>
+      <polygon points="35,215 50,225 25,230" fill="#bb9ce8" style="animation-delay:.9s"/>
+      <polygon points="130,15 145,30 120,30" fill="#926ed1" style="animation-delay:1.2s"/>
+      <polygon points="130,230 145,245 120,245" fill="#bb9ce8" style="animation-delay:1.5s"/>
+    </svg>
+
+    <!-- State 4: expanding rings -->
+    <svg class="shape-layer shapes-rings" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="50" fill="none" stroke="#c18c26" stroke-width="3" style="animation-delay:0s"/>
+      <circle cx="130" cy="130" r="50" fill="none" stroke="#dba945" stroke-width="3" style="animation-delay:.8s"/>
+      <circle cx="130" cy="130" r="50" fill="none" stroke="#c18c26" stroke-width="3" style="animation-delay:1.6s"/>
+    </svg>
+
+    <div class="about-art-float" id="about-art-float">
+      <img id="about-gif" src="web icones/2.gif" alt="A little animated doodle">
+    </div>
+  </div>
+</main>
+
+<script>
+  // Once card-rise finishes, lock the card visible and remove the animation
+  // so it never interferes with click-driven transforms
+  var cardEl = document.querySelector('main.content');
+  cardEl.addEventListener('animationend', function () {
+    cardEl.style.opacity = '1';
+    cardEl.style.transform = 'translateY(0)';
+    cardEl.style.animation = 'none';
+  }, { once: true });
+
+  var slides = [
+    {
+      gif:     'web icones/2.gif',
+      state:   '',
+      eyebrow: 'Graphic Designer',
+      text:    "I'm a graphic designer with a passion for visual storytelling. While I work across the full design spectrum, drawing is the skill closest to my heart — it's where every idea starts, rough lines on paper turning into something that feels alive. From hand-drawn illustrations to polished digital pieces, I bring the same love of craft to everything I create."
+    },
+    {
+      gif:     'web icones/3.gif',
+      state:   'state-1',
+      eyebrow: '3D Artist',
+      text:    "I model in Maya, building hard surface scenes that feel grounded and tactile. There's something satisfying about turning geometry into something that looks like it could exist in the real world — metal, weight, light hitting an edge just right."
+    },
+    {
+      gif:     'web icones/1.gif',
+      state:   'state-2',
+      eyebrow: 'Illustrator',
+      text:    "Illustration is where I slow down. Whether it's character work or editorial pieces, I want every image to carry a mood — something you feel before you fully understand what you're looking at."
+    },
+    {
+      gif:     'web icones/4.gif',
+      state:   'state-3',
+      eyebrow: 'Poster Maker',
+      text:    "Posters are a puzzle: one frame, one message, no second chances. I love the constraint. Typography, composition, hierarchy — everything has to pull together or the whole thing falls apart."
+    }
+  ];
+
+  var currentIndex = 0;
+  var isFlipping = false;
+
+  function cycleGif() {
+    if (isFlipping) return;
+    isFlipping = true;
+
+    var wrap    = document.getElementById('about-art-float');
+    var img     = document.getElementById('about-gif');
+    var card    = document.querySelector('main.content');
+    var artZone = document.getElementById('about-art');
+    var eyebrow = document.querySelector('.about-eyebrow');
+    var para    = document.querySelector('.about-text p');
+
+    wrap.classList.add('flip');
+
+    currentIndex = (currentIndex + 1) % slides.length;
+    var slide = slides[currentIndex];
+
+    // Swap everything at the invisible midpoint of the flip
+    setTimeout(function () {
+      img.src              = slide.gif;
+      eyebrow.textContent  = slide.eyebrow;
+      para.textContent     = slide.text;
+
+      card.classList.remove('state-1', 'state-2', 'state-3', 'state-4');
+      artZone.classList.remove('state-1', 'state-2', 'state-3', 'state-4');
+      if (slide.state) {
+        card.classList.add(slide.state);
+        artZone.classList.add(slide.state);
+      }
+    }, 300);
+
+    card.classList.remove('pulse', 'pulse-out');
+    card.classList.add('pulse');
+    setTimeout(function () {
+      card.classList.remove('pulse');
+      card.classList.add('pulse-out');
+      setTimeout(function () { card.classList.remove('pulse-out'); }, 300);
+    }, 150);
+
+    setTimeout(function () {
+      wrap.classList.remove('flip');
+      isFlipping = false;
+    }, 620);
+  }
+</script>
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <img src="web icones/Haru.png" alt="Haruto" class="footer-logo">
+      <p>Original artwork by Jason Yagolum — illustrations, digital art, and posters crafted with care.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About me.html">About Me</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="Illustration.html">Illustration</a></li>
+        <li><a href="poster.html">Posters</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <div class="footer-social">
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Instagram">&#9737;</a>
+        <a href="#" title="DeviantArt">DA</a>
+        <a href="#" title="Email">@</a>
+      </div>
+      <img src="img/bee.gif" class="bee-footer" alt="">
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jason Yagolum. All rights reserved.</span>
+    <span>Made with ♥</span>
+  </div>
+</footer>
+
+</body>
+</html>

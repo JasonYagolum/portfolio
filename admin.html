@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin — Commissions</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d0d0d; color: #fff; min-height: 100vh;
+}
+
+/* ── LOGIN GATE ── */
+.login-screen {
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center;
+  background: #0d0d0d;
+}
+.login-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,164,92,0.3);
+  border-radius: 24px; padding: 48px;
+  width: 340px; text-align: center;
+}
+.login-box h2 { font-size: 22px; color: #fff; margin-bottom: 6px; }
+.login-box p  { font-size: 13px; color: #666; margin-bottom: 28px; }
+.login-box input {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 14px 16px;
+  color: #fff; font-size: 15px; outline: none;
+  margin-bottom: 14px; transition: border-color 0.2s;
+}
+.login-box input:focus { border-color: rgba(201,164,92,0.6); }
+.login-btn {
+  width: 100%; padding: 14px; border-radius: 50px;
+  background: linear-gradient(135deg, #c9a45c, #e0c07a);
+  color: #111; font-size: 14px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,164,92,0.3); }
+.login-error { color: #ff5050; font-size: 13px; margin-top: 10px; display: none; }
+
+/* ── DASHBOARD ── */
+.dashboard { display: none; }
+
+/* ── TOP BAR ── */
+.topbar {
+  background: rgba(30,30,30,0.95);
+  backdrop-filter: blur(8px);
+  padding: 16px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.topbar h1 { font-size: 18px; font-weight: 800; color: #fff; }
+.topbar-badge {
+  background: rgba(201,164,92,0.15); border: 1px solid rgba(201,164,92,0.4);
+  color: #c9a45c; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  padding: 9px 18px; border-radius: 50px; border: none;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a45c, #e0c07a); color: #111;
+}
+.btn-dark {
+  background: rgba(255,255,255,0.08); color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-red {
+  background: rgba(255,80,80,0.15); color: #ff5050;
+  border: 1px solid rgba(255,80,80,0.3);
+}
+.btn-green {
+  background: rgba(57,255,20,0.12); color: #39ff14;
+  border: 1px solid rgba(57,255,20,0.3);
+}
+
+.logout-btn {
+  background: none; border: 1px solid rgba(255,255,255,0.15);
+  color: #666; padding: 8px 14px; border-radius: 50px;
+  font-size: 12px; cursor: pointer; transition: color 0.2s, border-color 0.2s;
+}
+.logout-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* ── GLOBAL TOGGLE ── */
+.global-bar {
+  max-width: 1100px; margin: 28px auto 0;
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px;
+}
+.global-bar h2 { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #c9a45c; }
+
+.toggle-row { display: flex; align-items: center; gap: 12px; }
+.toggle-label { font-size: 13px; color: #888; }
+.toggle {
+  position: relative; width: 48px; height: 26px;
+  background: rgba(255,255,255,0.1); border-radius: 50px;
+  cursor: pointer; transition: background 0.3s;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.toggle.on { background: #39ff14; border-color: #39ff14; }
+.toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; transition: transform 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.toggle.on .toggle-knob { transform: translateX(22px); }
+
+/* ── SERVICE STATUS GRID ── */
+.service-status-grid {
+  max-width: 1100px; margin: 20px auto;
+  padding: 0 28px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.svc-pill {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.svc-pill-name { font-size: 13px; font-weight: 700; color: #fff; }
+.svc-toggle-row { display: flex; align-items: center; gap: 8px; }
+.svc-status-label { font-size: 11px; color: #888; }
+
+/* ── FILTER TABS ── */
+.filter-tabs {
+  max-width: 1100px; margin: 28px auto 0;
+  padding: 0 28px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.tab {
+  padding: 8px 18px; border-radius: 50px; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04); color: #888;
+  transition: all 0.2s;
+}
+.tab:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+.tab.active {
+  background: rgba(201,164,92,0.15); border-color: rgba(201,164,92,0.5); color: #c9a45c;
+}
+
+/* ── REQUESTS TABLE ── */
+.requests-wrap {
+  max-width: 1100px; margin: 20px auto 60px;
+  padding: 0 28px;
+}
+
+.empty-state {
+  text-align: center; padding: 80px 20px;
+  color: #444; font-size: 15px;
+}
+.empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+.request-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px; padding: 24px 28px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px; align-items: start;
+  transition: border-color 0.2s;
+}
+.request-card:hover { border-color: rgba(255,255,255,0.15); }
+.request-card.status-accepted { border-left: 3px solid #39ff14; }
+.request-card.status-declined { border-left: 3px solid #ff5050; opacity: 0.5; }
+.request-card.status-pending  { border-left: 3px solid #c9a45c; }
+
+.req-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.req-service {
+  background: rgba(201,164,92,0.12); border: 1px solid rgba(201,164,92,0.3);
+  color: #c9a45c; font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px;
+}
+.req-name { font-size: 17px; font-weight: 700; color: #fff; }
+.req-date { font-size: 12px; color: #555; margin-left: auto; }
+
+.req-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+.req-meta span { font-size: 13px; color: #777; }
+.req-meta span strong { color: #bbb; }
+
+.req-desc {
+  font-size: 14px; color: #999; line-height: 1.6;
+  background: rgba(255,255,255,0.03); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 0;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.req-actions { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+
+.status-badge {
+  text-align: center; padding: 6px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+.status-badge.pending  { background: rgba(201,164,92,0.15); color: #c9a45c; }
+.status-badge.accepted { background: rgba(57,255,20,0.12);  color: #39ff14; }
+.status-badge.declined { background: rgba(255,80,80,0.12);  color: #ff5050; }
+
+.ref-id { font-size: 10px; color: #444; text-align: center; margin-top: 4px; letter-spacing: 1px; }
+
+/* ── SEARCH ── */
+.search-bar {
+  max-width: 1100px; margin: 20px auto 0;
+  padding: 0 28px;
+}
+.search-input-wrap {
+  position: relative; max-width: 400px;
+}
+.search-input-wrap input {
+  width: 100%; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px; padding: 12px 44px 12px 18px;
+  color: #fff; font-size: 14px; outline: none;
+  font-family: 'Segoe UI', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+}
+.search-input-wrap input:focus {
+  border-color: rgba(201,164,92,0.5);
+  background: rgba(201,164,92,0.05);
+}
+.search-input-wrap input::placeholder { color: #555; }
+.search-icon {
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%); font-size: 15px;
+  color: #555; pointer-events: none;
+}
+.search-clear {
+  position: absolute; right: 14px; top: 50%;
+  transform: translateY(-50%); font-size: 16px;
+  color: #888; cursor: pointer; display: none;
+  background: none; border: none; line-height: 1;
+}
+.search-clear.visible { display: block; }
+
+@media (max-width: 600px) {
+  .request-card { grid-template-columns: 1fr; }
+  .req-actions { flex-direction: row; }
+  .topbar { padding: 12px 16px; }
+  .global-bar, .filter-tabs, .requests-wrap, .service-status-grid { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <h2>Admin Access</h2>
+    <p>Commission dashboard — Haru</p>
+    <input type="password" id="pwd-input" placeholder="Password" onkeydown="if(event.key==='Enter') login()">
+    <button class="login-btn" onclick="login()">Enter</button>
+    <div class="login-error" id="login-error">Wrong password.</div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="dashboard" id="dashboard">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>🎨 Commission Dashboard</h1>
+      <span class="topbar-badge" id="pending-count">0 pending</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-dark" onclick="clearDeclined()">Clear Declined</button>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <!-- Global open/closed toggle -->
+  <div class="global-bar">
+    <h2>Commission Status</h2>
+    <div class="toggle-row">
+      <span class="toggle-label" id="global-label">Open</span>
+      <div class="toggle on" id="global-toggle" onclick="toggleGlobal()">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-service toggles -->
+  <div class="service-status-grid" id="service-status-grid"></div>
+
+  <!-- Filter tabs -->
+  <div class="filter-tabs">
+    <div class="tab active" onclick="setFilter('all', this)">All</div>
+    <div class="tab" onclick="setFilter('pending', this)">Pending</div>
+    <div class="tab" onclick="setFilter('accepted', this)">Accepted</div>
+    <div class="tab" onclick="setFilter('declined', this)">Declined</div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <input type="text" id="search-input" placeholder="Search by name..." oninput="onSearch(this.value)">
+      <span class="search-icon" id="search-icon">🔍</span>
+      <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+
+  <!-- Requests -->
+  <div class="requests-wrap" id="requests-wrap"></div>
+
+</div>
+
+<script>
+  var ADMIN_PASSWORD = 'haru2026'; // must match ADMIN_KEY in admin_api.php
+  var currentFilter  = 'all';
+  var currentSearch  = '';
+  var SERVICES = ['Illustration','Poster Design','3D Modeling','Digital Art','Graphic Design','Other'];
+  var globalIsOpen   = true;
+
+  function apiURL(action, extra) {
+    return 'admin_api.php?key=' + encodeURIComponent(ADMIN_PASSWORD) + '&action=' + action + (extra || '');
+  }
+
+  /* ── AUTH ── */
+  function login() {
+    var val = document.getElementById('pwd-input').value;
+    if (!val) return;
+
+    fetch('admin_api.php?key=' + encodeURIComponent(val) + '&action=get_settings')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.error) {
+          document.getElementById('login-error').textContent = 'Wrong password.';
+          document.getElementById('login-error').style.display = 'block';
+        } else {
+          ADMIN_PASSWORD = val; // lock in the correct password for all future calls
+          document.getElementById('login-screen').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'block';
+          globalIsOpen = data.global_open;
+          updateGlobalToggleUI();
+          buildServiceToggles(data.services);
+          renderRequests();
+        }
+      })
+      .catch(function() {
+        document.getElementById('login-error').textContent = 'Cannot reach server. Is XAMPP running?';
+        document.getElementById('login-error').style.display = 'block';
+      });
+  }
+
+  function logout() {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('pwd-input').value = '';
+  }
+
+  /* ── INIT ── */
+  function initDashboard() {
+    loadStatuses();
+    renderRequests();
+  }
+
+  /* ── LOAD STATUSES FROM DB ── */
+  function loadStatuses() {
+    fetch(apiURL('get_settings'))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        globalIsOpen = data.global_open;
+        updateGlobalToggleUI();
+        buildServiceToggles(data.services);
+      });
+  }
+
+  /* ── GLOBAL TOGGLE ── */
+  function toggleGlobal() {
+    var newVal = globalIsOpen ? '0' : '1';
+    var fd = new FormData();
+    fd.append('value', newVal);
+    fetch(apiURL('toggle_global'), { method: 'POST', body: fd })
+      .then(function() { loadStatuses(); });
+  }
+
+  function updateGlobalToggleUI() {
+    var tog = document.getElementById('global-toggle');
+    var lbl = document.getElementById('global-label');
+    if (globalIsOpen) { tog.classList.add('on'); lbl.textContent = 'Open'; }
+    else              { tog.classList.remove('on'); lbl.textContent = 'Closed'; }
+  }
+
+  /* ── SERVICE TOGGLES ── */
+  function buildServiceToggles(statuses) {
+    statuses = statuses || {};
+    var grid = document.getElementById('service-status-grid');
+    grid.innerHTML = '';
+    SERVICES.forEach(function(svc) {
+      var open = statuses[svc] !== false;
+      var pill = document.createElement('div');
+      pill.className = 'svc-pill';
+      pill.innerHTML =
+        '<div class="svc-pill-name">' + svc + '</div>' +
+        '<div class="svc-toggle-row">' +
+          '<div class="toggle ' + (open && globalIsOpen ? 'on' : '') + '" onclick="toggleService(\'' + svc + '\',' + (open ? 1 : 0) + ')" style="' + (!globalIsOpen ? 'opacity:0.4;pointer-events:none' : '') + '">' +
+            '<div class="toggle-knob"></div>' +
+          '</div>' +
+          '<span class="svc-status-label">' + (open ? 'Open' : 'Closed') + '</span>' +
+        '</div>';
+      grid.appendChild(pill);
+    });
+  }
+
+  function toggleService(svc, currentVal) {
+    var fd = new FormData();
+    fd.append('service', svc);
+    fd.append('value', currentVal === 1 ? 0 : 1);
+    fetch(apiURL('toggle_service'), { method: 'POST', body: fd })
+      .then(function() { loadStatuses(); });
+  }
+
+  /* ── SEARCH ── */
+  function onSearch(val) {
+    currentSearch = val.trim();
+    var clearBtn = document.getElementById('search-clear');
+    var icon     = document.getElementById('search-icon');
+    if (currentSearch) { clearBtn.classList.add('visible'); icon.style.display = 'none'; }
+    else               { clearBtn.classList.remove('visible'); icon.style.display = 'block'; }
+    renderRequests();
+  }
+
+  function clearSearch() {
+    currentSearch = '';
+    document.getElementById('search-input').value = '';
+    document.getElementById('search-clear').classList.remove('visible');
+    document.getElementById('search-icon').style.display = 'block';
+    renderRequests();
+  }
+
+  function setFilter(f, el) {
+    currentFilter = f;
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    renderRequests();
+  }
+
+  /* ── RENDER REQUESTS FROM DB ── */
+  function renderRequests() {
+    var extra = '&status=' + currentFilter;
+    if (currentSearch) extra += '&search=' + encodeURIComponent(currentSearch);
+    var url = apiURL('get_requests', extra);
+
+    var wrap = document.getElementById('requests-wrap');
+    wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">⏳</div>Loading...</div>';
+
+    fetch(url)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        document.getElementById('pending-count').textContent = data.pending_count + ' pending';
+        var rows = data.requests;
+
+        if (!rows || rows.length === 0) {
+          var msg = currentSearch ? 'No results for "' + currentSearch + '".' : 'No ' + currentFilter + ' requests yet.';
+          wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>' + msg + '</div>';
+          return;
+        }
+
+        wrap.innerHTML = rows.map(function(r) {
+          return '<div class="request-card status-' + r.status + '" id="card-' + r.id + '">' +
+            '<div>' +
+              '<div class="req-top">' +
+                '<span class="req-service">' + escHtml(r.service) + '</span>' +
+                '<span class="req-name">' + escHtml(r.name) + '</span>' +
+                '<span class="req-date">' + r.created_at + '</span>' +
+              '</div>' +
+              '<div class="req-meta">' +
+                '<span><strong>Email:</strong> ' + escHtml(r.email) + '</span>' +
+                '<span><strong>Budget:</strong> ' + escHtml(r.budget) + '</span>' +
+                '<span><strong>Deadline:</strong> ' + escHtml(r.deadline) + '</span>' +
+              '</div>' +
+              '<div class="req-desc">' + escHtml(r.description) + '</div>' +
+            '</div>' +
+            '<div class="req-actions">' +
+              '<div class="status-badge ' + r.status + '">' + r.status + '</div>' +
+              (r.status !== 'accepted' ? '<button class="btn btn-green" onclick="setStatus(' + r.id + ',\'accepted\')">Accept</button>' : '') +
+              (r.status !== 'declined' ? '<button class="btn btn-red"   onclick="setStatus(' + r.id + ',\'declined\')">Decline</button>' : '') +
+              (r.status !== 'pending'  ? '<button class="btn btn-dark"  onclick="setStatus(' + r.id + ',\'pending\')">Reset</button>'   : '') +
+              '<button class="btn btn-red" onclick="deleteRequest(' + r.id + ')" style="opacity:0.6;font-size:10px">Delete</button>' +
+              '<div class="ref-id">' + escHtml(r.ref_id) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      })
+      .catch(function() {
+        wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div>Could not connect to server. Make sure XAMPP is running.</div>';
+      });
+  }
+
+  function setStatus(id, status) {
+    var fd = new FormData();
+    fd.append('id', id);
+    fd.append('status', status);
+    fetch(apiURL('set_status'), { method: 'POST', body: fd })
+      .then(function() { renderRequests(); });
+  }
+
+  function deleteRequest(id) {
+    if (!confirm('Permanently delete this request?')) return;
+    var fd = new FormData();
+    fd.append('id', id);
+    fetch(apiURL('delete'), { method: 'POST', body: fd })
+      .then(function() { renderRequests(); });
+  }
+
+  function clearDeclined() {
+    if (!confirm('Permanently delete all declined requests?')) return;
+    fetch(apiURL('clear_declined'), { method: 'POST' })
+      .then(function() { renderRequests(); });
+  }
+
+  function escHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+
+</body>
+</html>

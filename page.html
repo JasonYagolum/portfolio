@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #f0eddc;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background-color: #2a2a2a;
+      padding: 18px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    header img {
+      height: 70px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── Hero GIF ── */
+    .hero {
+      width: 100%;
+      line-height: 0;
+    }
+
+    .hero img {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── Category Images ── */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 28px 28px 50px;
+      align-items: center;
+    }
+
+    .categories a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .categories img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .categories a:hover img {
+      transform: translateY(-5px);
+      filter: drop-shadow(0px 12px 18px rgba(0,0,0,0.35));
+    }
+
+    /* ── About Section ── */
+    .about {
+      max-width: 680px;
+      margin: 0 auto 60px;
+      padding: 36px 40px;
+      background: #fff;
+      border-radius: 16px;
+      border: 3px solid #2a2a2a;
+      box-shadow: 6px 6px 0px #2a2a2a;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-family: 'Bangers', cursive;
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: #2a2a2a;
+      margin-bottom: 12px;
+    }
+
+    .about p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .about-btn {
+      display: inline-block;
+    }
+
+    .about-btn img {
+      height: 52px;
+      width: auto;
+      transition: transform 0.15s ease;
+    }
+
+    .about-btn:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ── Bee / footer GIF ── */
+    .footer-gif {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 40px;
+    }
+
+    .footer-gif img {
+      width: 140px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .categories { grid-template-columns: 1fr; padding: 20px 16px 40px; }
+      .about { padding: 28px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="Web icones/menu icone.png" alt="Menu">
+  </header>
+
+  <!-- Hero GIF -->
+  <section class="hero">
+    <img src="anime/vid2.gif" alt="Featured artwork">
+  </section>
+
+  <!-- Portfolio Categories -->
+  <section class="categories">
+    <a href="Illustration.html"><img src="img/illust.png" alt="Illustration"></a>
+    <a href="Digital.html"><img src="img/digital.png" alt="Digital Art"></a>
+    <a href="Poster.html"><img src="img/poster.png" alt="Poster"></a>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <h2>Who I Am</h2>
+    <p>A little about me and my work…</p>
+    <a href="About me.html" class="about-btn">
+      <img src="web icones/button.png" alt="Learn more about me">
+    </a>
+  </section>
+
+  <!-- Footer GIF -->
+  <div class="footer-gif">
+    <img src="img/bee.gif" alt="">
+  </div>
+
+</body>
+</html>

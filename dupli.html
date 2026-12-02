@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Portfolio</title>
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+body {
+  background-color: #f5f5dc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+header {
+  background-color: rgba(30, 30, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 24px 24px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-nav a img {
+  height: 40px;
+  width: auto;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  filter: brightness(0.9);
+}
+
+.header-nav a:hover img {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.header-menu img {
+  height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+
+
+.hero-font {
+  display: block;
+  margin: 36px auto 28px;
+  max-width: 80%;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.35));
+}
+
+
+.portfolio-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 56px;
+  padding: 0 32px;
+}
+
+.portfolio-links a {
+  display: block;
+  text-decoration: none;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 18px;
+  aspect-ratio: 4/5;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.82));
+  padding: 60px 20px 22px;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .card-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.content {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  padding: 40px 48px;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.13);
+}
+
+.content h2 {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b07d3a;
+  margin-bottom: 10px;
+}
+
+.content h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.content p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.content a img {
+  height: 50px;
+  width: auto;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.content a:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.1);
+}
+
+
+footer {
+  background-color: rgba(20, 20, 20, 0.97);
+  backdrop-filter: blur(10px);
+  color: #ccc;
+  padding: 48px 40px 28px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand img.footer-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 12px;
+  filter: brightness(0.85);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #888;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #aaa;
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer-social a:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.bee-footer {
+  display: block;
+  margin: 18px 0 0;
+  width: 64px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.footer-bottom {
+  max-width: 960px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #555;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .portfolio-links {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    padding: 0 20px;
+  }
+
+  .card { aspect-ratio: 4/3; }
+  .card-label { opacity: 1; transform: none; }
+
+  .content { padding: 28px 22px; margin: 0 16px 40px; }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .nav-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: #ddd;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(201,164,92,0.18);
+  border-color: rgba(201,164,92,0.7);
+  color: #c9a45c;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="img/sakura.mp4" type="video/mp4">
+</video>
+
+<header>
+  <div class="header-logo">
+    <img src="web icones/Haru.png" alt="Haruto">
+  </div>
+  <nav class="header-nav">
+    <a href="About me.html" class="nav-btn">About</a>
+    <a href="artwork.html" class="nav-btn active">Artwork</a>
+  </nav>
+  <div class="header-menu">
+    <img src="web icones/menu.png" alt="Menu">
+  </div>
+</header>
+
+<img src="img/font.png" class="hero-font" alt="Portfolio">
+
+<div class="portfolio-links">
+  <a href="Illustration.html">
+    <div class="card">
+      <img src="img/illust.png" alt="Illustration">
+      <div class="card-label"></div>
+    </div>
+  </a>
+  <a href="Illustration.html">
+    <div class="card">
+      <img src="img/digital.png" alt="Digital Art">
+      <div class="card-label"></div>
+    </div>
+  </a>
+  <a href="poster.html">
+    <div class="card">
+      <img src="img/poster.png" alt="Poster">
+      <div class="card-label"></div>
+    </div>
+  </a>
+</div>
+
+<main class="content">
+  <h2>About me</h2>
+  <h3>Hi, I'm Jason Yagolum</h3>
+  <p>I'm a graphic designer with a passion for visual storytelling. While I work across the full design spectrum, drawing is the skill closest to my heart — it's where every idea starts, rough lines on paper turning into something that feels alive. From hand-drawn illustrations to polished digital pieces, I bring the same love of craft to everything I create.</p>
+  <a href="About me.html"><img src="web icones/button.png" alt="Learn more about me"></a>
+</main>
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <img src="web icones/Haru.png" alt="Haruto" class="footer-logo">
+      <p>Original artwork by Jason Yagolum — illustrations, digital art, and posters crafted with care.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About me.html">About Me</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="Illustration.html">Illustration</a></li>
+        <li><a href="poster.html">Posters</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <div class="footer-social">
+        <a href="#" title="Twitter / X">𝕏</a>
+        <a href="#" title="Instagram">&#9737;</a>
+        <a href="#" title="DeviantArt">DA</a>
+        <a href="#" title="Email">@</a>
+      </div>
+      <img src="img/bee.gif" class="bee-footer" alt="">
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jason Yagolum. All rights reserved.</span>
+    <span>Made with ♥</span>
+  </div>
+</footer>
+
+</body>
+</html>
